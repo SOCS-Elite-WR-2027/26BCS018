@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fbbd291] - 2026-12-23 14:25:18 IST
+
+- **Progression**: `e000401` --> `ef7e55a` --> `fbbd291`
+- **Old Commit Hash**: `e000401`
+- **New Commit Hash**: `fbbd291`
+- **Timestamp (IST)**: `2026-12-23 14:25:18 IST`
+- **Commit Message**: `Vehicle profiles`
+
+### Progression Summary
+Added `VehicleProfile` model (`lib/models/vehicle_profile.dart`) with `car`/`bike`, `make`, `model`, and nullable `year`, `variant`, `engineDetails`, and `trim` fields displayed as `Unknown` when omitted.
+Implemented `VehicleProfilesScreen` (`lib/screens/vehicle_profiles_screen.dart`) supporting saved vehicles, Set Active, Remove, and an Add Vehicle form with a `Year unknown` checkbox and optional fields.
+Wired `ProfileScreen` (`lib/screens/profile_screen.dart`) with a **Saved Vehicle Profiles** navigation tile.
+Added a widget test in `test/widget_test.dart` confirming unknown optional fields are never guessed; `flutter analyze` passed with 0 errors and all 8 tests passed.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-23__14-00-05.log` (56 bytes) remains the newest session log file in `setup/keylogger/Windows/logs/`.
+Preceding logs from this session include `2026-12-23__13-00-09.log` (510 bytes) and `2026-12-23__12-17-09.log` (3.0 KB).
+No new keylogger log entries were written during this vehicle profiles commit.
+All 4 committed files are clean Dart source and test files with no secrets or build artifacts.
+
+---
+
 ## [e000401] - 2026-12-23 14:20:30 IST
 
 - **Progression**: `5f13c3a` --> `28b202e` --> `e000401`
