@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cd838d1] - 2026-12-23 11:46:55 IST
+
+- **Progression**: `0bc95d4` --> `cd838d1`
+- **Old Commit Hash**: `0bc95d4`
+- **New Commit Hash**: `cd838d1`
+- **Timestamp (IST)**: `2026-12-23 11:46:55 IST`
+- **Commit Message**: `repositary analysis`
+
+### Progression Summary
+Moved the `commit-progression-changelog-builder` skill files from `setup/.agents/skills/` to the root `.agents/skills/` directory.
+Updated `opencode.json` so its `skills` path points to `./.agents/skills`, matching the actual location of the skill.
+Added the compiled Windows keylogger executable `setup/keylogger/Windows/klog_logger.exe` (66,485 bytes).
+No application source files were modified in this baseline audit and wiring commit.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-23__11-07-31.log` (5.9 KB) is the newest log file in the logs directory.
+It primarily records Google Chrome activity around GitHub authentication, Git Credential Manager confirmation, and email verification.
+An earlier session log, `2026-12-23__10-58-09.log` (382 bytes), is also present alongside `.gitkeep`.
+The keylogger is actively capturing window-stamped session logs prior to this commit.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
