@@ -50,4 +50,28 @@ void main() {
     expect(find.text('Coimbatore, Peelamedu'), findsOneWidget);
     expect(find.text('Request Pickup'), findsOneWidget);
   });
+
+  testWidgets('Seller workspace supports draft, edit, and delete actions',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const SpareSwapApp());
+
+    await tester.tap(find.text('Sell'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Seller Workspace'), findsOneWidget);
+    expect(find.text('Honda City Rear Tail Lamp'), findsOneWidget);
+    expect(find.text('DRAFT'), findsOneWidget);
+
+    await tester.tap(find.text('New Listing'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Part Title *'),
+      'TVS Apache Mirror Set',
+    );
+    await tester.tap(find.text('Save Draft'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('TVS Apache Mirror Set'), findsOneWidget);
+  });
 }

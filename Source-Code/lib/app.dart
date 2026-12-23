@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/marketplace_dashboard_screen.dart';
+import 'screens/seller_interface_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/empty_state_view.dart';
 
@@ -58,11 +59,7 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final pages = [
       const MarketplaceDashboardScreen(),
-      const EmptyStateView(
-        icon: Icons.add_a_photo_outlined,
-        title: 'Sell a Spare Part',
-        message: 'Photo listing creation will be added in the next milestone.',
-      ),
+      const SellerInterfaceScreen(),
       const EmptyStateView(
         icon: Icons.local_shipping_outlined,
         title: 'Pickup Arrangements',
