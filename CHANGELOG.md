@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5f13c3a] - 2026-12-23 14:14:57 IST
+
+- **Progression**: `c6f9f26` --> `6094935` --> `5f13c3a`
+- **Old Commit Hash**: `c6f9f26`
+- **New Commit Hash**: `5f13c3a`
+- **Timestamp (IST)**: `2026-12-23 14:14:57 IST`
+- **Commit Message**: `Navigation and screens`
+
+### Progression Summary
+Added reusable async UI state components (`LoadingStateView`, `OfflineStateView`, `ErrorStateView`, and `UiStatePreviewBar`) in `lib/widgets/async_state_view.dart`.
+Implemented `SavedPartsScreen`, `PickupRequestsScreen`, and `ProfileScreen` covering bookmarked parts, pickup status cards, local member summary, and dark theme toggle.
+Updated `lib/app.dart` bottom `NavigationBar` to navigate across all 5 tabs: **Explore**, **Saved**, **My Listings**, **Pickups**, and **Profile**.
+Added a widget test in `test/widget_test.dart` exercising all tabs and `Loading` / `Empty` / `Offline` / `Error` states; `flutter analyze` passed with 0 errors and all 5 tests passed.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-23__14-00-05.log` (56 bytes) remains the newest session log file in `setup/keylogger/Windows/logs/`.
+Preceding logs from this session include `2026-12-23__13-00-09.log` (510 bytes) and `2026-12-23__12-17-09.log` (3.0 KB).
+No new keylogger log entries were written during this navigation and screens commit.
+All 6 committed files are clean Dart source and test files with no secrets or build artifacts.
+
+---
+
 ## [c6f9f26] - 2026-12-23 14:05:48 IST
 
 - **Progression**: `83e5fc1` --> `5d48fc7` --> `c6f9f26`
