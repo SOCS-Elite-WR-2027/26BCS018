@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'screens/marketplace_dashboard_screen.dart';
+import 'screens/pickup_requests_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/saved_parts_screen.dart';
 import 'screens/seller_interface_screen.dart';
 import 'theme/app_theme.dart';
-import 'widgets/empty_state_view.dart';
 
 class SpareSwapApp extends StatefulWidget {
   const SpareSwapApp({super.key});
@@ -59,16 +61,12 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final pages = [
       const MarketplaceDashboardScreen(),
+      const SavedPartsScreen(),
       const SellerInterfaceScreen(),
-      const EmptyStateView(
-        icon: Icons.local_shipping_outlined,
-        title: 'Pickup Arrangements',
-        message: 'Buyer and seller pickup requests will appear here.',
-      ),
-      const EmptyStateView(
-        icon: Icons.person_outline_rounded,
-        title: 'Profile & Ratings',
-        message: 'Local demo profile switcher and seller ratings coming soon.',
+      const PickupRequestsScreen(),
+      ProfileScreen(
+        isDarkMode: widget.isDarkMode,
+        onToggleTheme: widget.onToggleTheme,
       ),
     ];
 
@@ -119,12 +117,17 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),
             selectedIcon: Icon(Icons.explore_rounded),
-            label: 'Browse',
+            label: 'Explore',
           ),
           NavigationDestination(
-            icon: Icon(Icons.add_circle_outline_rounded),
-            selectedIcon: Icon(Icons.add_circle_rounded),
-            label: 'Sell',
+            icon: Icon(Icons.bookmark_border_rounded),
+            selectedIcon: Icon(Icons.bookmark_rounded),
+            label: 'Saved',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.inventory_2_outlined),
+            selectedIcon: Icon(Icons.inventory_2_rounded),
+            label: 'My Listings',
           ),
           NavigationDestination(
             icon: Icon(Icons.event_note_outlined),

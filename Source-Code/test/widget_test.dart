@@ -55,7 +55,7 @@ void main() {
       (WidgetTester tester) async {
     await tester.pumpWidget(const SpareSwapApp());
 
-    await tester.tap(find.text('Sell'));
+    await tester.tap(find.text('My Listings'));
     await tester.pumpAndSettle();
 
     expect(find.text('Seller Workspace'), findsOneWidget);
@@ -73,5 +73,37 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('TVS Apache Mirror Set'), findsOneWidget);
+  });
+
+  testWidgets('Navigation tabs support loading, empty, offline, and error states',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const SpareSwapApp());
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Loading'));
+    await tester.pump();
+    expect(find.text('Loading saved parts...'), findsOneWidget);
+
+    await tester.tap(find.text('Empty'));
+    await tester.pump();
+    expect(find.text('No Saved Parts'), findsOneWidget);
+
+    await tester.tap(find.text('Offline'));
+    await tester.pump();
+    expect(find.text('Offline Mode'), findsOneWidget);
+
+    await tester.tap(find.text('Error'));
+    await tester.pump();
+    expect(find.text('Could Not Load Data'), findsOneWidget);
+
+    await tester.tap(find.text('Pickups'));
+    await tester.pumpAndSettle();
+    expect(find.text('Confirmed'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Demo Local Member'), findsOneWidget);
   });
 }
