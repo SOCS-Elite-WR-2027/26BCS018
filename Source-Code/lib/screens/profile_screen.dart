@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/rating_stars.dart';
+import 'vehicle_profiles_screen.dart';
 
 /// Profile screen displaying local demo user summary, ratings, and appearance settings.
 class ProfileScreen extends StatelessWidget {
@@ -59,6 +60,20 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.directions_car_rounded),
+            title: const Text('Saved Vehicle Profiles'),
+            subtitle: const Text('Manage cars & bikes (supports unknown fields)'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const VehicleProfilesScreen(),
+              ),
             ),
           ),
         ),

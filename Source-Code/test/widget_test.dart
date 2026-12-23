@@ -106,4 +106,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Demo Local Member'), findsOneWidget);
   });
+
+  testWidgets('Vehicle profiles save optional unknown fields without guessing',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const SpareSwapApp());
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Saved Vehicle Profiles'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hyundai i20'), findsOneWidget);
+    expect(find.text('Royal Enfield Classic 350'), findsOneWidget);
+
+    await tester.tap(find.text('Add Vehicle'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Make *'),
+      'Tata',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Model *'),
+      'Nexon',
+    );
+    await tester.tap(find.text('Save Vehicle Profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tata Nexon'), findsOneWidget);
+    expect(find.textContaining('Year: Unknown'), findsOneWidget);
+    expect(find.text('Variant: Unknown'), findsWidgets);
+  });
 }
