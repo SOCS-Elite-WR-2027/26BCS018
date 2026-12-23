@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [83e5fc1] - 2026-12-23 12:43:18 IST
+
+- **Progression**: `6fe1815` --> `b92a5b2` --> `83e5fc1`
+- **Old Commit Hash**: `6fe1815`
+- **New Commit Hash**: `83e5fc1`
+- **Timestamp (IST)**: `2026-12-23 12:43:18 IST`
+- **Commit Message**: `Listing details`
+
+### Progression Summary
+Added `ListingDetailScreen` (`lib/screens/listing_detail_screen.dart`) with a swipeable demo photo gallery, INR price, `ConditionBadge`, and seller rating card.
+Clearly separated **Verified Information** (manufacturer part number, compatible models, category, pickup area) from **Seller Claims (Unverified)**.
+Wired `MarketplaceDashboardScreen` cards to navigate directly to `ListingDetailScreen` and added a `Request Pickup` bottom action button.
+Added a widget test in `test/widget_test.dart` covering the detail view; `flutter analyze` passed with 0 errors and all 3 tests passed.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-23__12-17-09.log` (96 bytes) remains the newest log file in `setup/keylogger/Windows/logs/`.
+Earlier logs from this session include `2026-12-23__11-07-31.log` (6.4 KB) and `2026-12-23__10-58-09.log` (382 bytes).
+No new keylogger log entries were added during this listing details commit.
+All 3 committed files are clean Dart source and test files with no secrets or build artifacts.
+
+---
+
 ## [6fe1815] - 2026-12-23 12:38:54 IST
 
 - **Progression**: `31a3efc` --> `b4de39c` --> `6fe1815`
