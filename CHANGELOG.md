@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c6f9f26] - 2026-12-23 14:05:48 IST
+
+- **Progression**: `83e5fc1` --> `5d48fc7` --> `c6f9f26`
+- **Old Commit Hash**: `83e5fc1`
+- **New Commit Hash**: `c6f9f26`
+- **Timestamp (IST)**: `2026-12-23 14:05:48 IST`
+- **Commit Message**: `Seller interface`
+
+### Progression Summary
+Added `SellerListingDraft` model (`lib/models/seller_listing_draft.dart`) storing part details, vehicle fitment, INR price, condition, known defects, availability, photo labels, and draft state.
+Built `SellerInterfaceScreen` and `SellerListingFormScreen` (`lib/screens/seller_interface_screen.dart`) with photo preview strip, guided listing form, Save Draft, Publish, Edit, and Delete actions.
+Wired the **Sell** tab in `lib/app.dart` to `SellerInterfaceScreen` so sellers can manage drafts and published listings directly.
+Added a widget test in `test/widget_test.dart` covering the seller workspace and draft creation; `flutter analyze` passed with 0 errors and all 4 tests passed.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-23__14-00-05.log` (56 bytes) is the newest session log file in `setup/keylogger/Windows/logs/`.
+Preceding logs from this session include `2026-12-23__13-00-09.log` (510 bytes) and `2026-12-23__12-17-09.log` (3.0 KB).
+The Windows keylogger has continued creating timestamped hourly logs alongside the development session.
+All 4 committed files are clean Dart source and test files with no secrets or build artifacts.
+
+---
+
 ## [83e5fc1] - 2026-12-23 12:43:18 IST
 
 - **Progression**: `6fe1815` --> `b92a5b2` --> `83e5fc1`
