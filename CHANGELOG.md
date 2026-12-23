@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e000401] - 2026-12-23 14:20:30 IST
+
+- **Progression**: `5f13c3a` --> `28b202e` --> `e000401`
+- **Old Commit Hash**: `5f13c3a`
+- **New Commit Hash**: `e000401`
+- **Timestamp (IST)**: `2026-12-23 14:20:30 IST`
+- **Commit Message**: `Local database`
+
+### Progression Summary
+Added `DatabaseSchema` (`lib/services/database_schema.dart`) defining SQLite tables with `PRAGMA foreign_keys = ON;`, foreign keys, `UNIQUE`, and `CHECK` constraints for `users`, `vehicles`, `listings`, `fitment`, `photos`, `pickup_requests`, and `reviews`, plus versioned `v1 -> v2` migrations.
+Implemented `LocalDatabase` (`lib/services/local_database.dart`) enforcing referential integrity, `ON DELETE CASCADE`/`RESTRICT`, `migrate()`, and JSON snapshot persistence (`exportSnapshot()` / `fromSnapshot()`).
+Added `test/local_database_test.dart` verifying table DDL, migrations, constraint rejections, and persistence round-trips.
+`flutter analyze` reported 0 errors and all 7 unit/widget tests passed.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-23__14-00-05.log` (56 bytes) remains the newest session log file in `setup/keylogger/Windows/logs/`.
+Preceding logs from this session include `2026-12-23__13-00-09.log` (510 bytes) and `2026-12-23__12-17-09.log` (3.0 KB).
+No new keylogger log entries were written during this local database commit.
+All 3 committed files are clean Dart source and test files with no secrets or build artifacts.
+
+---
+
 ## [5f13c3a] - 2026-12-23 14:14:57 IST
 
 - **Progression**: `c6f9f26` --> `6094935` --> `5f13c3a`
