@@ -35,4 +35,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
   });
+
+  testWidgets('Listing details distinguish verified info from seller claims',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const SpareSwapApp());
+
+    await tester.tap(find.textContaining('Hyundai i20 Front Brake Pad Set'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Listing Details'), findsOneWidget);
+    expect(find.text('Verified Information'), findsOneWidget);
+    expect(find.text('Seller Claims (Unverified)'), findsOneWidget);
+    expect(find.text('BRK-I20-104'), findsOneWidget);
+    expect(find.text('Coimbatore, Peelamedu'), findsOneWidget);
+    expect(find.text('Request Pickup'), findsOneWidget);
+  });
 }

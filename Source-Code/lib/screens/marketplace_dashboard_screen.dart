@@ -4,6 +4,7 @@ import '../models/demo_listing.dart';
 import '../repositories/demo_catalog.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/listing_card.dart';
+import 'listing_detail_screen.dart';
 
 /// Home screen dashboard for SpareSwap:
 /// Search by part name/number, vehicle selector, nearby-area filters,
@@ -252,11 +253,9 @@ class _MarketplaceDashboardScreenState
                     reviewCount: item.reviewCount,
                     isSold: item.isSold,
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'Fictional listing: ${item.partNumber} (${item.category})',
-                          ),
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ListingDetailScreen(listing: item),
                         ),
                       );
                     },
