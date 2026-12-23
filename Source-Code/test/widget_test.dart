@@ -12,18 +12,27 @@ void main() {
     expect(CurrencyFormatter.formatInr(125000), '₹1,25,000');
   });
 
-  testWidgets('SpareSwap design system preview renders cards and theme toggle',
+  testWidgets('Marketplace dashboard filters by part number and labels demo',
       (WidgetTester tester) async {
     await tester.pumpWidget(const SpareSwapApp());
 
     expect(find.text('SpareSwap'), findsOneWidget);
-    expect(find.text('₹1,850'), findsOneWidget);
-    expect(find.text('₹3,200'), findsOneWidget);
-    expect(find.text('No ratings yet'), findsOneWidget);
+    expect(
+      find.text('Demo Mode: Fictional sample listings for local preview.'),
+      findsOneWidget,
+    );
+    expect(find.text('Recently Listed Parts'), findsOneWidget);
+    expect(find.text('6 found'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'EXH-RE350-209');
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 found'), findsOneWidget);
+    expect(find.textContaining('Royal Enfield Classic 350 Silencer'),
+        findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.dark_mode_rounded));
     await tester.pumpAndSettle();
-
     expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
   });
 }

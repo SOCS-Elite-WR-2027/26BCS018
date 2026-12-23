@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'screens/marketplace_dashboard_screen.dart';
 import 'theme/app_theme.dart';
-import 'widgets/listing_card.dart';
-import 'widgets/pickup_status_chip.dart';
+import 'widgets/empty_state_view.dart';
 
 class SpareSwapApp extends StatefulWidget {
   const SpareSwapApp({super.key});
@@ -29,7 +29,7 @@ class _SpareSwapAppState extends State<SpareSwapApp> {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: _themeMode,
-      home: DesignSystemPreviewScreen(
+      home: HomeShell(
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
       ),
@@ -37,8 +37,8 @@ class _SpareSwapAppState extends State<SpareSwapApp> {
   }
 }
 
-class DesignSystemPreviewScreen extends StatelessWidget {
-  const DesignSystemPreviewScreen({
+class HomeShell extends StatefulWidget {
+  const HomeShell({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
@@ -48,107 +48,96 @@ class DesignSystemPreviewScreen extends StatelessWidget {
   final VoidCallback onToggleTheme;
 
   @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  int _selectedIndex = 0;
+
+  @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final pages = [
+      const MarketplaceDashboardScreen(),
+      const EmptyStateView(
+        icon: Icons.add_a_photo_outlined,
+        title: 'Sell a Spare Part',
+        message: 'Photo listing creation will be added in the next milestone.',
+      ),
+      const EmptyStateView(
+        icon: Icons.local_shipping_outlined,
+        title: 'Pickup Arrangements',
+        message: 'Buyer and seller pickup requests will appear here.',
+      ),
+      const EmptyStateView(
+        icon: Icons.person_outline_rounded,
+        title: 'Profile & Ratings',
+        message: 'Local demo profile switcher and seller ratings coming soon.',
+      ),
+    ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('SpareSwap'),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('SpareSwap'),
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                'DEMO',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSecondaryContainer,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.6,
+                    ),
+              ),
+            ),
+          ],
+        ),
         actions: [
           IconButton(
-            tooltip: isDarkMode ? 'Switch to light theme' : 'Switch to dark theme',
-            onPressed: onToggleTheme,
+            tooltip: widget.isDarkMode
+                ? 'Switch to light theme'
+                : 'Switch to dark theme',
+            onPressed: widget.onToggleTheme,
             icon: Icon(
-              isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+              widget.isDarkMode
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded,
             ),
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            'Featured Spare Parts',
-            style: theme.textTheme.headlineSmall,
+      body: pages[_selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) =>
+            setState(() => _selectedIndex = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.explore_outlined),
+            selectedIcon: Icon(Icons.explore_rounded),
+            label: 'Browse',
           ),
-          const SizedBox(height: 4),
-          Text(
-            'Accessible Material 3 cards, INR pricing, and consistent themes.',
-            style: theme.textTheme.bodySmall,
+          NavigationDestination(
+            icon: Icon(Icons.add_circle_outline_rounded),
+            selectedIcon: Icon(Icons.add_circle_rounded),
+            label: 'Sell',
           ),
-          const SizedBox(height: 16),
-          ListingCard(
-            title: 'Hyundai i20 Front Brake Pad Set (OEM)',
-            priceInr: 1850,
-            vehicleFitment: 'Hyundai i20 • 2018–2023 • Car',
-            condition: 'likeNew',
-            locality: 'Coimbatore, Peelamedu',
-            vehicleType: 'car',
-            sellerRating: 4.8,
-            reviewCount: 14,
-            onTap: () {},
+          NavigationDestination(
+            icon: Icon(Icons.event_note_outlined),
+            selectedIcon: Icon(Icons.event_note_rounded),
+            label: 'Pickups',
           ),
-          const SizedBox(height: 12),
-          ListingCard(
-            title: 'Royal Enfield Classic 350 Silencer',
-            priceInr: 3200,
-            vehicleFitment: 'Royal Enfield Classic 350 • 2017–2022 • Bike',
-            condition: 'good',
-            locality: 'Coimbatore, Gandhipuram',
-            vehicleType: 'bike',
-            sellerRating: 4.5,
-            reviewCount: 9,
-            onTap: () {},
-          ),
-          const SizedBox(height: 12),
-          ListingCard(
-            title: 'Maruti Swift LED Headlight Assembly',
-            priceInr: 4500,
-            vehicleFitment: 'Maruti Swift • 2019–2024 • Car',
-            condition: 'fair',
-            locality: 'Coimbatore, RS Puram',
-            vehicleType: 'car',
-            sellerRating: 0,
-            reviewCount: 0,
-            isSold: true,
-            onTap: () {},
-          ),
-          const SizedBox(height: 24),
-          Text(
-            'Pickup Status Chips',
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 10),
-          const Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              PickupStatusChip(status: 'pending'),
-              PickupStatusChip(status: 'confirmed'),
-              PickupStatusChip(status: 'completed'),
-              PickupStatusChip(status: 'declined'),
-              PickupStatusChip(status: 'cancelled'),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.add_rounded),
-                  label: const Text('Sell a Part'),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.search_rounded),
-                  label: const Text('Filter'),
-                ),
-              ),
-            ],
+          NavigationDestination(
+            icon: Icon(Icons.person_outline_rounded),
+            selectedIcon: Icon(Icons.person_rounded),
+            label: 'Profile',
           ),
         ],
       ),

@@ -1,0 +1,111 @@
+import '../models/demo_listing.dart';
+
+/// Fictional seed catalog used for the local SpareSwap marketplace demo.
+class DemoCatalog {
+  DemoCatalog._();
+
+  static const List<String> categories = [
+    'All',
+    'Brakes',
+    'Engine',
+    'Electrical',
+    'Body',
+    'Tyres',
+  ];
+
+  static const List<String> areas = [
+    'All Areas',
+    'Peelamedu',
+    'Gandhipuram',
+    'RS Puram',
+    'Saibaba Colony',
+  ];
+
+  static final List<DemoListing> listings = [
+    DemoListing(
+      id: 'lst-001',
+      partNumber: 'BRK-I20-104',
+      title: 'Hyundai i20 Front Brake Pad Set (OEM)',
+      category: 'Brakes',
+      vehicleType: 'car',
+      vehicleFitment: 'Hyundai i20 • 2018–2023 • Car',
+      condition: 'likeNew',
+      priceInr: 1850,
+      locality: 'Peelamedu',
+      sellerRating: 4.8,
+      reviewCount: 14,
+      listedAt: DateTime(2026, 12, 23, 10, 30),
+    ),
+    DemoListing(
+      id: 'lst-002',
+      partNumber: 'EXH-RE350-209',
+      title: 'Royal Enfield Classic 350 Silencer',
+      category: 'Engine',
+      vehicleType: 'bike',
+      vehicleFitment: 'Royal Enfield Classic 350 • 2017–2022 • Bike',
+      condition: 'good',
+      priceInr: 3200,
+      locality: 'Gandhipuram',
+      sellerRating: 4.5,
+      reviewCount: 9,
+      listedAt: DateTime(2026, 12, 23, 9, 15),
+    ),
+    DemoListing(
+      id: 'lst-003',
+      partNumber: 'ELC-SWT-318',
+      title: 'Maruti Swift LED Headlight Assembly',
+      category: 'Electrical',
+      vehicleType: 'car',
+      vehicleFitment: 'Maruti Swift • 2019–2024 • Car',
+      condition: 'fair',
+      priceInr: 4500,
+      locality: 'RS Puram',
+      sellerRating: 0,
+      reviewCount: 0,
+      listedAt: DateTime(2026, 12, 22, 18, 45),
+      isSold: true,
+    ),
+    DemoListing(
+      id: 'lst-004',
+      partNumber: 'BDY-ACT-402',
+      title: 'Honda Activa 6G Front Fender Panel',
+      category: 'Body',
+      vehicleType: 'bike',
+      vehicleFitment: 'Honda Activa 6G • 2020–2025 • Bike',
+      condition: 'likeNew',
+      priceInr: 950,
+      locality: 'Saibaba Colony',
+      sellerRating: 4.9,
+      reviewCount: 22,
+      listedAt: DateTime(2026, 12, 22, 15, 20),
+    ),
+    DemoListing(
+      id: 'lst-005',
+      partNumber: 'TYR-PUL-511',
+      title: 'Bajaj Pulsar 150 Rear Alloy & Tyre',
+      category: 'Tyres',
+      vehicleType: 'bike',
+      vehicleFitment: 'Bajaj Pulsar 150 • 2016–2022 • Bike',
+      condition: 'good',
+      priceInr: 2400,
+      locality: 'Peelamedu',
+      sellerRating: 4.3,
+      reviewCount: 6,
+      listedAt: DateTime(2026, 12, 21, 14, 10),
+    ),
+    DemoListing(
+      id: 'lst-006',
+      partNumber: 'ENG-BAL-607',
+      title: 'Maruti Baleno Radiator Cooling Fan',
+      category: 'Engine',
+      vehicleType: 'car',
+      vehicleFitment: 'Maruti Baleno • 2017–2023 • Car',
+      condition: 'good',
+      priceInr: 2950,
+      locality: 'RS Puram',
+      sellerRating: 4.6,
+      reviewCount: 11,
+      listedAt: DateTime(2026, 12, 21, 11, 0),
+    ),
+  ];
+}
